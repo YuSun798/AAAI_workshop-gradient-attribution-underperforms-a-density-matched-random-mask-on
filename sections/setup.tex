@@ -11,6 +11,5 @@ Five domains are used in a fixed order: Code (sahil2801/CodeAlpaca-20k), Medical
 \subsection{Evaluation Metrics}
 \label{sec:metrics}
 
-% Loss-based BWT is the average increase in evaluation loss on prior tasks after learning new ones, lower meaning less forgetting, as defined in \S\ref{sec:method}. 
 We use Loss-based BWT in preference to accuracy-based BWT because loss is continuous and more sensitive to the small differences between masking strategies. 
 All reported forgetting metrics are loss-based, reported as mean $\pm$ std over seven seeds (42, 123, 456, 789, 1024, 2048, 4096); part of the runs used a second GPU. The accuracy side of the same comparison, together with the option log-likelihood scorer and its scope, is reported separately in \S\ref{sec:accuracy_branch}.

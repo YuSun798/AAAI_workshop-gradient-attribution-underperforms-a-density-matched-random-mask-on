@@ -1,71 +1,25 @@
-% Journal-neutral preprint version. No venue branding or manuscript DOI.
-\documentclass{article}
-\usepackage[margin=1in]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{microtype}
-\usepackage{authblk}
-\renewcommand\Affilfont{\small}
-\setlength{\affilsep}{0.5em}
-\usepackage{natbib}
-\usepackage{times}
-\input{math_commands.tex}
-
-\usepackage{hyperref}
-\usepackage{url}
-\usepackage{booktabs}
+\documentclass[letterpaper]{article}
+\usepackage[submission]{aaai2027}
+\usepackage[hyphens]{url}
 \usepackage{graphicx}
-\usepackage{xcolor}
-\usepackage{enumitem}
-\usepackage{subcaption}
-\usepackage{amsmath}
-\usepackage{multirow}
-\usepackage{array}
-\usepackage{algorithm}
-\usepackage{algpseudocode}
-
-\definecolor{colorGrad}{HTML}{2E86AB}
-\definecolor{colorRand}{HTML}{27AE60}
-\definecolor{colorWanda}{HTML}{C0392B}
-\definecolor{colorNone}{HTML}{7F8C8D}
-
-\title{Static Gradient Attribution Underperforms a\\
-Density-Matched Random Mask on Loss-Based Forgetting
-Within LoRA's B-Matrix}
-
-\author[1]{Yu Sun\thanks{Corresponding author: yu.sun@alumni.upenn.edu}}
-\author[2]{Junwei Zhou}
-\author[3]{Zuodong Xiang}
-\author[4]{Yike Zhang}
-\author[5]{Pengcheng Xu}
-\author[6]{Xinyu Guan}
-\author[7]{Ruoyun Ma}
-\author[8]{Hailu Xu}
-\affil[1]{University of Pennsylvania}
-\affil[2]{Matter Innovation Inc.}
-\affil[3]{University of California, Davis}
-\affil[4]{Johns Hopkins University}
-\affil[5]{University of California, Irvine}
-\affil[6]{University of Glasgow}
-\affil[7]{Stanford University}
-\affil[8]{California State University, Long Beach}
-\date{}
-
-% allow floats to pack so body pages stay full
-\setcounter{topnumber}{3}
-\setcounter{totalnumber}{6}
-\renewcommand{\topfraction}{0.90}
-\renewcommand{\bottomfraction}{0.90}
-\renewcommand{\textfraction}{0.07}
-
+\urlstyle{rm}
+\def\UrlFont{\rm}
+\usepackage{natbib}
+\usepackage{caption}
+\frenchspacing
+\usepackage{amsmath,amsfonts,booktabs,array,multirow}
+\pdfinfo{
+/TemplateVersion (2027.1)
+}
+\setcounter{secnumdepth}{2}
+\title{When Random Masks Forget Less:\\Gradient Attribution and the Stability--Plasticity Trade-Off in Continual LoRA}
+\author{Anonymous submission}
+\affiliations{}
 \begin{document}
-
 \maketitle
-
 \begin{abstract}
 \input{sections/abstract}
 \end{abstract}
-
 \input{sections/introduction}
 \input{sections/background}
 \input{sections/methodology}
@@ -73,15 +27,9 @@ Within LoRA's B-Matrix}
 \input{sections/experiments}
 \input{sections/analysis_sec}
 \input{sections/conclusion}
-
 \input{sections/statements}
-
 \bibliography{references}
-\bibliographystyle{plainnat}
-
-\newpage
 \appendix
 \input{sections/appendix}
 \input{sections/appendix_phi2}
-
 \end{document}

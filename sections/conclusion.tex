@@ -6,11 +6,10 @@ At equal parameter count within the \texttt{lora\_B} pool, the random mask achie
 \paragraph{Limitations.}
 \label{sec:limitations}
 
-% The within-\texttt{lora\_B} finding is bounded by several caveats, among them static masks only, absolute BWT that is not reproducible across sessions, a non-robust B-pool advantage, loss-based evaluation, a single task order, and one LoRA rank, each stated in Appendix~\ref{app:limitations}. Every claim rests on within-run comparisons, where the paired-comparison error is smaller than the positional and cross-session offsets that shift absolute levels 
 The within-\texttt{lora\_B} finding is limited to static masks,
 a single primary task order, and rank-16 LoRA under standard
 zero initialization. Our primary conclusions are based on loss-based
 BWT, with accuracy validation limited to the two discrete-option tasks.
 Absolute BWT also varies across sessions, so all statistical claims rely
 on within-session paired comparisons (Appendix~\ref{app:nf4_drift}).
-% the output-projection suppression control is seed-dependent, so the concentration is an observation rather than a mechanism.
+

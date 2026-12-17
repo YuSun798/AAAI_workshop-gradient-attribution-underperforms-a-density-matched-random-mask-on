@@ -1,11 +1,11 @@
-\begin{figure}[!b]
+\begin{figure}[t]
 \centering
-\includegraphics[width=0.55\textwidth]{figures/fig_forest_plot.pdf}
+\includegraphics[width=\linewidth]{figures/fig_forest_plot.pdf}
 \caption{Per-seed within-\texttt{lora\_B} differences ($\Delta = \text{Random-B} - \text{Grad-Full}$, loss-based BWT, 7 seeds). All seven are negative (Random-B forgets less), mean $\Delta = -0.072$ (orange line); seed 42 is the largest effect ($-0.165$). Leave-one-out excluding seed 42 remains significant (paired $t(5)$, $p = 0.015$).}
 \label{fig:forest}
 \end{figure}
 
-\begin{table}[!t]
+\begin{table*}[t]
 \caption{\textbf{Headline result (D1, density-matched).} Both arms select the same 1{,}651{,}508 parameters (10\% of \texttt{lora\_B}); only the criterion differs. Per-seed loss-based BWT and $\Delta = \text{Random-B} - \text{Grad-B}$ (negative = random-B forgets less), seven sessions, one seed each. The last column is the density-\emph{unmatched} contrast from the same sessions, that is, Random-B against the unrestricted gradient mask ($\Delta = \text{Random-B} - \text{Grad-Full}$) rather than against Grad-B.}
 \label{tab:d1}
 \centering
@@ -25,7 +25,7 @@
 Mean & $\mathbf{0.294}$ & 0.449 & $-0.155$ & $-0.144$ \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 
 \section{Experiments and Main Results}
@@ -52,10 +52,10 @@ Pool and criterion are separated cleanly only when density is matched as well. T
 \subsection{Task-Level Decomposition}
 \label{sec:decomposition}
 
-\begin{figure}[!htbp]
+\begin{figure}[t]
 \centering
-\includegraphics[width=0.9\textwidth]{figures/fig_d1_per_task_task_order_v8.pdf}
-% \caption{D1 per-task decomposition, seven-seed means. Each task shows its Random-B (green) and Grad-B (blue) loss-based BWT contribution; the label above each task gives those two values in the same order. The per-task contributions span roughly two orders of magnitude, so the three small-magnitude tasks (Code, Legal, Math) share the lower segment of a broken y-axis while Medical is carried in the upper segment; the pair of slashes on each spine marks the omitted band, and the shared zero line runs unbroken across both segments. The right panel repeats the aggregate, a different quantity, on its own scale, drawn with its zero line on the same baseline. Random-B is lower on every task, with the effect concentrated on Medical; the per-seed table is in Appendix~\ref{app:d1_per_task}.}
+\includegraphics[width=\linewidth]{figures/fig_d1_per_task_task_order_v8.pdf}
+
 \caption{The density-matched D1 per-task decomposition, averaged over seven seeds.
 For each prior task, the bars show the loss-based BWT contribution of
 Random-B and Grad-B, with the corresponding values
@@ -71,8 +71,8 @@ Per-seed results are reported in Appendix~\ref{app:d1_per_task}.
 \end{figure}
 
 The aggregate gain is not spread evenly across the five tasks, and where it concentrates bears on how the effect should be read. Medical carries about four fifths of it, while code and math contribute the remainder in the same direction; on legal the arms are indistinguishable. 
-% Removing the medical task leaves the matched contrast at a little over a quarter of its headline size and still negative in every seed. 
-% The three-task test is directional only, and the seven-seed test carries the significance claim (Appendix~\ref{app:d1_per_task}).
+
+
 Two explanations can be assessed from the same data. First, the gradient arm's loss on each task's own diagonal is lower than the random arm's in every seed and task, yet it subsequently forgets more, so the two arms differ in retention rather than initial learning capacity. The same seven within-session pairs also show lower mean final held-out loss over the four prior tasks for Random-B: the Grad-B minus Random-B endpoint difference is $+0.0813$ (paired $t(6)=3.03$, $p=0.023$; 6/7 seeds). This endpoint result is less robust to leave-one-out deletion than the headline BWT contrast, but it shows that the effect is not merely a BWT normalization artifact (Appendix~\ref{app:d1_diagonal}). By contrast, restoring the gradient arm's full budget produces seed-dependent results: at seed 42 the density-matched gradient arm outperforms the unrestricted one, whereas the ordering reverses at the seven-seed mean. It therefore does not provide a stable explanation of the headline effect.
 
 \input{sections/accuracy_branch}
